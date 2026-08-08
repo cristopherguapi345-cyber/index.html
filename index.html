@@ -1,0 +1,2024 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Brithy 👀</title>
+
+<style>
+
+/* ================================
+   GENERAL
+================================ */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(circle at 15% 15%,
+        rgba(255,40,130,.18),
+        transparent 35%),
+
+        radial-gradient(circle at 85% 85%,
+        rgba(130,40,255,.18),
+        transparent 35%),
+
+        linear-gradient(
+            135deg,
+            #050007,
+            #16000f,
+            #08000e
+        );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+    overflow-x:hidden;
+}
+
+
+/* ================================
+   ESTRELLAS
+================================ */
+
+.fondo{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+}
+
+.punto{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.4;
+
+    animation:
+        brillo 2s infinite alternate;
+}
+
+@keyframes brillo{
+    from{
+        opacity:.15;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:.8;
+        transform:scale(1.4);
+    }
+}
+
+
+/* ================================
+   TARJETA PRINCIPAL
+================================ */
+
+.card{
+    position:relative;
+    z-index:5;
+
+    width:100%;
+    max-width:650px;
+
+    padding:42px 30px;
+
+    text-align:center;
+
+    background:rgba(20,5,20,.82);
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    border-radius:30px;
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.65),
+        0 0 60px rgba(255,0,120,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    animation:entrada 1s ease;
+}
+
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:
+            translateY(30px)
+            scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ================================
+   INTRO
+================================ */
+
+.logo{
+    font-size:65px;
+    margin-bottom:10px;
+
+    animation:
+        latido 1.6s infinite;
+}
+
+@keyframes latido{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:14px;
+}
+
+.rosa{
+    color:#ff5f9e;
+
+    text-shadow:
+        0 0 25px
+        rgba(255,50,140,.45);
+}
+
+.descripcion{
+    color:#ddd;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.descripcion strong{
+    color:#ff8db8;
+}
+
+
+/* ================================
+   BOTONES
+================================ */
+
+.boton{
+    border:none;
+
+    margin-top:28px;
+
+    padding:14px 30px;
+
+    border-radius:50px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3d83,
+            #d90068
+        );
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 10px 35px
+        rgba(255,0,100,.25);
+
+    transition:.3s ease;
+}
+
+.boton:hover{
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+        0 15px 45px
+        rgba(255,0,100,.4);
+}
+
+
+/* ================================
+   ENCUESTA
+================================ */
+
+#encuesta{
+    display:none;
+}
+
+.progreso{
+    width:100%;
+    height:6px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:26px;
+}
+
+.progreso-barra{
+    height:100%;
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff3d83,
+            #ff91ba
+        );
+
+    transition:
+        width .5s ease;
+}
+
+.numero{
+    color:#ff6fa7;
+    font-size:13px;
+    margin-bottom:13px;
+}
+
+.pregunta{
+    font-size:22px;
+    line-height:1.55;
+    margin-bottom:27px;
+}
+
+.respuestas{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.respuesta{
+    width:100%;
+
+    padding:15px 18px;
+
+    border-radius:17px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.045);
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+}
+
+.respuesta:hover{
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(255,60,140,.12);
+
+    border-color:
+        rgba(255,100,170,.45);
+}
+
+
+/* ================================
+   PISTAS
+================================ */
+
+#pista{
+    display:none;
+
+    animation:
+        aparecer .6s ease;
+}
+
+.pista-icono{
+    font-size:58px;
+    margin-bottom:16px;
+}
+
+.pista-texto{
+    font-size:18px;
+    line-height:1.8;
+    color:#eee;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:
+            translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ================================
+   FINAL DE LA ENCUESTA
+================================ */
+
+#final{
+    display:none;
+
+    animation:
+        aparecer 1s ease;
+}
+
+.final-icono{
+    font-size:68px;
+    margin-bottom:8px;
+
+    animation:
+        latido 1.5s infinite;
+}
+
+#final h2{
+    font-size:30px;
+    color:#ff6da8;
+    margin:18px 0;
+}
+
+#final p{
+    font-size:17px;
+    line-height:1.85;
+    color:#eee;
+}
+
+#final strong{
+    color:#ff83b2;
+}
+
+.firma{
+    margin-top:25px;
+    color:#ff9cbe;
+    font-style:italic;
+    line-height:1.7;
+}
+
+
+/* ================================
+   PANTALLA DE CAPTURA
+================================ */
+
+#captura{
+    display:none;
+
+    animation:
+        aparecer 1s ease;
+}
+
+.captura-titulo{
+    font-size:29px;
+    color:#ff70a8;
+    margin-bottom:8px;
+}
+
+.captura-subtitulo{
+    color:#bbb;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.resumen{
+    text-align:left;
+
+    max-height:430px;
+
+    overflow-y:auto;
+
+    padding-right:5px;
+}
+
+.resumen-item{
+    display:flex;
+    gap:12px;
+
+    align-items:flex-start;
+
+    padding:13px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
+}
+
+.resumen-numero{
+    min-width:27px;
+    height:27px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,70,140,.15);
+
+    color:#ff7cad;
+
+    font-size:12px;
+}
+
+.resumen-contenido{
+    flex:1;
+}
+
+.resumen-pregunta{
+    color:#aaa;
+    font-size:12px;
+    line-height:1.4;
+    margin-bottom:4px;
+}
+
+.resumen-respuesta{
+    color:#fff;
+    font-size:15px;
+    line-height:1.4;
+}
+
+.captura-mensaje{
+    margin-top:22px;
+
+    padding:17px;
+
+    border-radius:18px;
+
+    background:
+        rgba(255,70,140,.07);
+
+    border:
+        1px solid
+        rgba(255,90,160,.15);
+
+    color:#f4c7d9;
+
+    line-height:1.6;
+
+    font-size:14px;
+}
+
+
+/* ================================
+   MENSAJE FINAL REAL
+================================ */
+
+#mensajeFinal{
+    display:none;
+
+    animation:
+        aparecer 1s ease;
+}
+
+#mensajeFinal h2{
+    color:#ff6fa8;
+
+    font-size:31px;
+
+    margin:20px 0;
+}
+
+#mensajeFinal p{
+    font-size:18px;
+    line-height:1.9;
+}
+
+#mensajeFinal strong{
+    color:#ff86b4;
+}
+
+#mensajeFinal em{
+    color:#ffc9dc;
+}
+
+.firma-final{
+    margin-top:28px;
+
+    color:#ff9fc2;
+
+    font-style:italic;
+
+    line-height:1.7;
+}
+
+
+/* ================================
+   INSTAGRAM
+================================ */
+
+.instagram{
+    display:block;
+
+    margin-top:28px;
+
+    padding:15px 20px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            #833ab4,
+            #fd1d1d,
+            #fcb045
+        );
+
+    box-shadow:
+        0 10px 35px
+        rgba(220,40,100,.25);
+
+    transition:.3s;
+}
+
+.instagram:hover{
+    transform:
+        translateY(-3px)
+        scale(1.02);
+}
+
+
+/* ================================
+   CORAZONES
+================================ */
+
+.corazon{
+    position:fixed;
+
+    bottom:-40px;
+
+    z-index:30;
+
+    pointer-events:none;
+
+    animation:
+        subir linear forwards;
+}
+
+@keyframes subir{
+    0%{
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+
+/* ================================
+   CELULAR
+================================ */
+
+@media(max-width:500px){
+
+    .card{
+        padding:
+            32px
+            19px;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .pregunta{
+        font-size:19px;
+    }
+
+    .descripcion{
+        font-size:15px;
+    }
+
+    #final p,
+    #mensajeFinal p{
+        font-size:16px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================================
+     FONDO
+================================ -->
+
+<div
+    class="fondo"
+    id="fondo">
+</div>
+
+
+<!-- ================================
+     TARJETA
+================================ -->
+
+<div class="card">
+
+
+<!-- ================================
+     INTRODUCCIÓN
+================================ -->
+
+<div id="intro">
+
+    <div class="logo">
+        👀
+    </div>
+
+    <h1>
+
+        Hola
+        <span class="rosa">
+            Brithy
+        </span>
+
+    </h1>
+
+    <p class="descripcion">
+
+        Te tengo una pequeña encuesta.
+
+        <br><br>
+
+        No es examen.
+
+        <br>
+
+        No hay respuestas correctas
+        ni incorrectas.
+
+        <br><br>
+
+        Solo quiero saber qué piensas
+        sobre algunas cosas.
+
+        <br><br>
+
+        Y al final...
+
+        <br>
+
+        <strong>
+            quizá entiendas por qué
+            decidí preguntarte todo esto. 👀
+        </strong>
+
+    </p>
+
+
+    <button
+        class="boton"
+        onclick="comenzar()">
+
+        Acepto el reto 😏
+
+    </button>
+
+</div>
+
+
+<!-- ================================
+     ENCUESTA
+================================ -->
+
+<div id="encuesta">
+
+    <div class="progreso">
+
+        <div
+            class="progreso-barra"
+            id="barra">
+        </div>
+
+    </div>
+
+
+    <div
+        class="numero"
+        id="numero">
+    </div>
+
+
+    <div
+        class="pregunta"
+        id="pregunta">
+    </div>
+
+
+    <div
+        class="respuestas"
+        id="respuestas">
+    </div>
+
+</div>
+
+
+<!-- ================================
+     PISTAS
+================================ -->
+
+<div id="pista">
+
+    <div
+        class="pista-icono"
+        id="pistaIcono">
+
+        👀
+
+    </div>
+
+
+    <p
+        class="pista-texto"
+        id="pistaTexto">
+    </p>
+
+
+    <button
+        class="boton"
+        onclick="siguiente()">
+
+        Continuar
+
+    </button>
+
+</div>
+
+
+<!-- ================================
+     FINAL SEGÚN RESPUESTAS
+================================ -->
+
+<div id="final">
+
+    <div
+        class="final-icono"
+        id="finalIcono">
+
+        ❤️
+
+    </div>
+
+
+    <h2
+        id="finalTitulo">
+    </h2>
+
+
+    <p
+        id="finalTexto">
+    </p>
+
+
+    <div
+        class="firma"
+        id="finalFirma">
+    </div>
+
+
+    <button
+        class="boton"
+        onclick="mostrarCaptura()">
+
+        💌 Ver lo que respondiste
+
+    </button>
+
+</div>
+
+
+<!-- ================================
+     PANTALLA DE CAPTURA
+================================ -->
+
+<div id="captura">
+
+    <div class="captura-titulo">
+
+        Brithy respondió... 👀
+
+    </div>
+
+
+    <div class="captura-subtitulo">
+
+        Estas fueron tus respuestas 💌
+
+    </div>
+
+
+    <div
+        class="resumen"
+        id="resumen">
+    </div>
+
+
+    <div class="captura-mensaje">
+
+        <strong>
+            Ahora sí...
+        </strong>
+
+        <br><br>
+
+        Si llegaste hasta aquí,
+        hazme una captura de esta pantalla
+        y mándamela por Instagram. 👀
+
+        <br><br>
+
+        Quiero ver qué pensaste tú,
+        no solo quedarme con mis suposiciones. ❤️
+
+    </div>
+
+
+    <button
+        class="boton"
+        onclick="mostrarMensaje()">
+
+        Ya hice la captura 💕
+
+    </button>
+
+</div>
+
+
+<!-- ================================
+     MENSAJE FINAL
+================================ -->
+
+<div id="mensajeFinal">
+
+    <div class="final-icono">
+        💌
+    </div>
+
+
+    <h2>
+        Brithy...
+    </h2>
+
+
+    <p>
+
+        Ahora sí te puedo decir
+        la verdad. 😅
+
+        <br><br>
+
+        Si llegaste hasta aquí,
+        probablemente ya sospechabas
+        un poquito por dónde iba todo.
+
+        <br><br>
+
+        Y quiero responderte algo
+        que quizá te preguntabas
+        desde el principio...
+
+        <br><br>
+
+        <strong>
+            No te estoy haciendo ilusionar
+            por jugar.
+        </strong>
+
+        <br><br>
+
+        Si te escribí ahora fue porque
+        realmente quería hacerlo.
+
+        <br><br>
+
+        La verdad es que
+        <strong>
+            me has llamado la atención
+            desde hace tiempo,
+        </strong>
+
+        pero nunca se había dado
+        la oportunidad de acercarme
+        y hablar contigo.
+
+        <br><br>
+
+        Por eso, ahora que empezamos
+        a hablar, pensé...
+
+        <br><br>
+
+        <em>
+            "¿Y si esta vez simplemente
+            me atrevo a ver qué pasa?"
+        </em>
+
+        <br><br>
+
+        No sé si yo también te llamo
+        la atención.
+
+        <br><br>
+
+        Y no quiero asumirlo.
+
+        <br><br>
+
+        Solo quiero que sepas que
+        <strong>
+            lo que te estoy diciendo
+            es sincero.
+        </strong>
+
+        <br><br>
+
+        Me gustaría conocerte más,
+        seguir hablando contigo
+        y ver qué puede pasar
+        entre nosotros.
+
+        ❤️
+
+    </p>
+
+
+    <div class="firma-final">
+
+        Así que no...
+
+        <br><br>
+
+        <strong>
+            no te estoy haciendo ilusionar.
+        </strong>
+
+        <br>
+
+        Solo me estoy dando la oportunidad
+        de decirte algo que antes
+        nunca me atreví a decirte.
+
+        <br><br>
+
+        Ahora la pregunta ya no es para ti... 👀
+
+        <br>
+
+        <em>
+            ¿Qué hacemos con esta curiosidad?
+        </em>
+
+        ❤️
+
+    </div>
+
+
+    <!-- TU INSTAGRAM -->
+
+    <a
+        class="instagram"
+        href="https://instagram.com/alexander_prado100"
+        target="_blank">
+
+        📲 Ahora dime qué piensas
+
+    </a>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* ================================
+   LAS 10 PREGUNTAS
+================================ */
+
+const preguntas = [
+
+{
+    texto:
+    "Para empezar fácil... ¿crees que dos personas pueden empezar a sentir curiosidad una por la otra sin darse cuenta?",
+
+    respuestas:[
+        {
+            texto:"Sí, totalmente ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Puede pasar 👀",
+            puntos:2
+        },
+
+        {
+            texto:"Supongo que sí",
+            puntos:1
+        },
+
+        {
+            texto:"No creo mucho en eso",
+            puntos:0
+        }
+    ]
+},
+
+
+{
+    texto:
+    "Si alguien que ya te llamaba un poquito la atención se acercara recién ahora... ¿qué pensarías?",
+
+    respuestas:[
+        {
+            texto:"Me daría mucha curiosidad 👀",
+            puntos:3
+        },
+
+        {
+            texto:"Me pondría nerviosa 🙈",
+            puntos:3
+        },
+
+        {
+            texto:"Me parecería bonito ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Le preguntaría qué pasó antes",
+            puntos:2
+        }
+    ]
+},
+
+
+{
+    texto:
+    "¿Qué prefieres cuando alguien está interesado en ti?",
+
+    respuestas:[
+        {
+            texto:"Que sea directo",
+            puntos:2
+        },
+
+        {
+            texto:"Que primero me conozca mejor ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Que lo demuestre poco a poco",
+            puntos:3
+        },
+
+        {
+            texto:"No me interesa mucho ese tema",
+            puntos:0
+        }
+    ]
+},
+
+
+{
+    texto:
+    "¿Crees que a veces dos personas no se acercan simplemente porque nunca se dio la oportunidad?",
+
+    respuestas:[
+        {
+            texto:"Sí, pasa muchísimo",
+            puntos:3
+        },
+
+        {
+            texto:"Definitivamente",
+            puntos:3
+        },
+
+        {
+            texto:"Puede ser",
+            puntos:2
+        },
+
+        {
+            texto:"No creo",
+            puntos:0
+        }
+    ]
+},
+
+
+{
+    texto:
+    "Si descubrieras que alguien te había considerado especial desde hace tiempo, pero recién ahora tuvo la oportunidad de acercarse...",
+
+    respuestas:[
+        {
+            texto:"Me sorprendería 😳",
+            puntos:2
+        },
+
+        {
+            texto:"Me daría curiosidad 👀",
+            puntos:3
+        },
+
+        {
+            texto:"Me parecería lindo ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"No sabría qué pensar",
+            puntos:1
+        }
+    ]
+},
+
+
+{
+    texto:
+    "¿Qué hace que una persona empiece realmente a interesarte?",
+
+    respuestas:[
+        {
+            texto:"Su forma de ser",
+            puntos:2
+        },
+
+        {
+            texto:"Cómo me trata ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"La confianza que se crea",
+            puntos:3
+        },
+
+        {
+            texto:"La conexión que aparece",
+            puntos:3
+        }
+    ]
+},
+
+
+{
+    texto:
+    "Si alguien se esfuerza por hacerte sonreír, ¿eso puede hacer que empieces a verlo de otra manera?",
+
+    respuestas:[
+        {
+            texto:"Sí ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Definitivamente",
+            puntos:3
+        },
+
+        {
+            texto:"Quizás",
+            puntos:2
+        },
+
+        {
+            texto:"No necesariamente",
+            puntos:0
+        }
+    ]
+},
+
+
+{
+    texto:
+    "¿Estarías abierta a conocer mejor a alguien que acaba de empezar a acercarse a ti?",
+
+    respuestas:[
+        {
+            texto:"Sí, claro ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Depende de quién sea 👀",
+            puntos:3
+        },
+
+        {
+            texto:"Tal vez, poco a poco",
+            puntos:2
+        },
+
+        {
+            texto:"Prefiero no hacerlo",
+            puntos:0
+        }
+    ]
+},
+
+
+{
+    texto:
+    "Si alguien preparara algo así especialmente para ti porque quería decirte algo, ¿qué pensarías?",
+
+    respuestas:[
+        {
+            texto:"Que es muy lindo 🥹",
+            puntos:3
+        },
+
+        {
+            texto:"Que seguramente le intereso 👀",
+            puntos:3
+        },
+
+        {
+            texto:"Me daría mucha curiosidad",
+            puntos:3
+        },
+
+        {
+            texto:"Me parecería algo divertido",
+            puntos:1
+        }
+    ]
+},
+
+
+{
+    texto:
+    "Última... si descubrieras que la persona detrás de estas preguntas es alguien que acaba de empezar a hablar contigo, ¿te gustaría saber qué quería decirte?",
+
+    respuestas:[
+        {
+            texto:"Sí, quiero saber ❤️",
+            puntos:3
+        },
+
+        {
+            texto:"Obviamente 👀",
+            puntos:3
+        },
+
+        {
+            texto:"Ahora tengo curiosidad",
+            puntos:3
+        },
+
+        {
+            texto:"No estoy segura 🙈",
+            puntos:1
+        }
+    ]
+}
+
+];
+
+
+/* ================================
+   VARIABLES
+================================ */
+
+let actual = 0;
+
+let puntos = 0;
+
+let respuestasUsuario = [];
+
+
+/* ================================
+   COMENZAR
+================================ */
+
+function comenzar(){
+
+    document.getElementById("intro")
+        .style.display="none";
+
+    document.getElementById("encuesta")
+        .style.display="block";
+
+    mostrarPregunta();
+}
+
+
+/* ================================
+   MOSTRAR PREGUNTA
+================================ */
+
+function mostrarPregunta(){
+
+    const p =
+        preguntas[actual];
+
+
+    document.getElementById("numero")
+        .innerText =
+        "Pregunta "
+        +
+        (actual + 1)
+        +
+        " de "
+        +
+        preguntas.length;
+
+
+    document.getElementById("pregunta")
+        .innerText =
+        p.texto;
+
+
+    const contenedor =
+        document.getElementById("respuestas");
+
+
+    contenedor.innerHTML="";
+
+
+    p.respuestas.forEach(
+        function(respuesta){
+
+            const boton =
+                document.createElement("button");
+
+
+            boton.className =
+                "respuesta";
+
+
+            boton.innerText =
+                respuesta.texto;
+
+
+            boton.onclick =
+                function(){
+
+                    elegirRespuesta(
+                        respuesta
+                    );
+
+                };
+
+
+            contenedor.appendChild(
+                boton
+            );
+
+        }
+    );
+
+
+    document.getElementById("barra")
+        .style.width =
+        (
+            actual /
+            preguntas.length *
+            100
+        )
+        +
+        "%";
+}
+
+
+/* ================================
+   GUARDAR RESPUESTA
+================================ */
+
+function elegirRespuesta(respuesta){
+
+    respuestasUsuario.push({
+
+        pregunta:
+            preguntas[actual].texto,
+
+        respuesta:
+            respuesta.texto,
+
+        puntos:
+            respuesta.puntos
+
+    });
+
+
+    puntos +=
+        respuesta.puntos;
+
+
+    document.getElementById("encuesta")
+        .style.display="none";
+
+
+    /* ÚLTIMA PREGUNTA */
+
+    if(
+        actual ===
+        preguntas.length - 1
+    ){
+
+        mostrarFinal();
+
+        return;
+    }
+
+
+    document.getElementById("pista")
+        .style.display="block";
+
+
+    const mensajes = [
+
+        [
+            "Mmm... interesante. 👀",
+            "🤔"
+        ],
+
+        [
+            "Anotado... creo que esta encuesta está tomando un rumbo interesante.",
+            "😏"
+        ],
+
+        [
+            "Cada respuesta va aclarando un poquito más las cosas.",
+            "✨"
+        ],
+
+        [
+            "No sé por qué, pero creo que esta respuesta me gustó. 😂",
+            "🙈"
+        ],
+
+        [
+            "Interesante... mejor sigamos antes de que descubras demasiado.",
+            "🤫"
+        ],
+
+        [
+            "Creo que ya tienes alguna sospecha, ¿verdad? 👀",
+            "🧐"
+        ],
+
+        [
+            "Todavía no voy a revelar el motivo de estas preguntas.",
+            "😏"
+        ],
+
+        [
+            "Ya falta poco... y prometo que todo tendrá sentido.",
+            "💌"
+        ],
+
+        [
+            "Una más... y después te cuento.",
+            "❤️"
+        ]
+
+    ];
+
+
+    const mensaje =
+        mensajes[
+            Math.min(
+                actual,
+                mensajes.length - 1
+            )
+        ];
+
+
+    document.getElementById("pistaTexto")
+        .innerText =
+        mensaje[0];
+
+
+    document.getElementById("pistaIcono")
+        .innerText =
+        mensaje[1];
+
+
+    crearCorazones(5);
+}
+
+
+/* ================================
+   SIGUIENTE
+================================ */
+
+function siguiente(){
+
+    document.getElementById("pista")
+        .style.display="none";
+
+
+    actual++;
+
+
+    document.getElementById("encuesta")
+        .style.display="block";
+
+
+    mostrarPregunta();
+}
+
+
+/* ================================
+   FINAL SEGÚN RESPUESTAS
+================================ */
+
+function mostrarFinal(){
+
+    document.getElementById("encuesta")
+        .style.display="none";
+
+
+    document.getElementById("final")
+        .style.display="block";
+
+
+    document.getElementById("barra")
+        .style.width="100%";
+
+
+    const titulo =
+        document.getElementById("finalTitulo");
+
+
+    const texto =
+        document.getElementById("finalTexto");
+
+
+    const firma =
+        document.getElementById("finalFirma");
+
+
+    const icono =
+        document.getElementById("finalIcono");
+
+
+    if(puntos >= 25){
+
+        icono.innerText =
+            "❤️";
+
+
+        titulo.innerText =
+            "Bueno... ahora tengo una sonrisa 😅";
+
+
+        texto.innerHTML = `
+
+            Creo que algunas de tus respuestas
+            me dejaron pensando.
+
+            <br><br>
+
+            No voy a sacar conclusiones
+            porque no quiero asumir nada.
+
+            <br><br>
+
+            Pero sí creo que vale la pena
+            descubrir qué puede pasar.
+
+        `;
+
+
+        firma.innerText =
+            "Y ahora sí... creo que te debo una explicación. 👀";
+
+
+        crearCorazones(45);
+
+    }
+
+
+    else if(puntos >= 18){
+
+        icono.innerText =
+            "👀";
+
+
+        titulo.innerText =
+            "Creo que al menos desperté tu curiosidad";
+
+
+        texto.innerHTML = `
+
+            Y eso ya me parece suficiente
+            para contarte por qué hice todo esto.
+
+            <br><br>
+
+            No quiero asumir lo que tú sientes.
+
+            <br><br>
+
+            Solo quería saber si estabas
+            abierta a descubrir qué podría pasar.
+
+        `;
+
+
+        firma.innerText =
+            "Ahora sí... llegó la parte que estaba escondiendo. 😏";
+
+
+        crearCorazones(30);
+
+    }
+
+
+    else if(puntos >= 10){
+
+        icono.innerText =
+            "🙈";
+
+
+        titulo.innerText =
+            "Creo que todavía necesitamos conocernos";
+
+
+        texto.innerHTML = `
+
+            Y sinceramente...
+
+            <br><br>
+
+            me parece bien.
+
+            <br><br>
+
+            No quiero apresurar nada
+            ni intentar adivinar lo que piensas.
+
+            <br><br>
+
+            Algunas cosas simplemente
+            se descubren hablando,
+            riendo y conociéndose poco a poco.
+
+        `;
+
+
+        firma.innerText =
+            "Pero todavía me falta contarte por qué hice esto...";
+
+
+        crearCorazones(18);
+
+    }
+
+
+    else{
+
+        icono.innerText =
+            "😌";
+
+
+        titulo.innerText =
+            "Bueno... ahora sí puedo ser sincero";
+
+
+        texto.innerHTML = `
+
+            No voy a intentar convencerte
+            de nada.
+
+            <br><br>
+
+            La verdad es simplemente
+            que quería decirte algo
+            que tenía guardado.
+
+            <br><br>
+
+            Y preferí hacerlo de una manera
+            un poquito diferente.
+
+        `;
+
+
+        firma.innerText =
+            "Sin presión. Solo quería ser sincero contigo. ❤️";
+
+
+        crearCorazones(8);
+
+    }
+
+}
+
+
+/* ================================
+   MOSTRAR LAS 10 RESPUESTAS
+================================ */
+
+function mostrarCaptura(){
+
+    document.getElementById("final")
+        .style.display="none";
+
+
+    document.getElementById("captura")
+        .style.display="block";
+
+
+    const resumen =
+        document.getElementById("resumen");
+
+
+    resumen.innerHTML="";
+
+
+    respuestasUsuario.forEach(
+        function(item,index){
+
+            const elemento =
+                document.createElement("div");
+
+
+            elemento.className =
+                "resumen-item";
+
+
+            elemento.innerHTML = `
+
+                <div class="resumen-numero">
+
+                    ${index + 1}
+
+                </div>
+
+
+                <div class="resumen-contenido">
+
+                    <div class="resumen-pregunta">
+
+                        ${item.pregunta}
+
+                    </div>
+
+
+                    <div class="resumen-respuesta">
+
+                        ${item.respuesta}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            resumen.appendChild(
+                elemento
+            );
+
+        }
+    );
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* ================================
+   MENSAJE FINAL REAL
+================================ */
+
+function mostrarMensaje(){
+
+    document.getElementById("captura")
+        .style.display="none";
+
+
+    document.getElementById("mensajeFinal")
+        .style.display="block";
+
+
+    crearCorazones(35);
+}
+
+
+/* ================================
+   CORAZONES
+================================ */
+
+function crearCorazones(cantidad){
+
+    const emojis = [
+
+        "❤️",
+        "💕",
+        "💖",
+        "💗",
+        "💘",
+        "💝",
+        "💓"
+
+    ];
+
+
+    for(
+        let i=0;
+        i<cantidad;
+        i++
+    ){
+
+        setTimeout(
+
+            function(){
+
+                const corazon =
+                    document.createElement("div");
+
+
+                corazon.className =
+                    "corazon";
+
+
+                corazon.innerText =
+                    emojis[
+                        Math.floor(
+                            Math.random()
+                            *
+                            emojis.length
+                        )
+                    ];
+
+
+                corazon.style.left =
+                    Math.random()
+                    *
+                    100
+                    +
+                    "vw";
+
+
+                corazon.style.fontSize =
+                    (
+                        15 +
+                        Math.random()*28
+                    )
+                    +
+                    "px";
+
+
+                corazon.style.animationDuration =
+                    (
+                        3 +
+                        Math.random()*4
+                    )
+                    +
+                    "s";
+
+
+                document.body.appendChild(
+                    corazon
+                );
+
+
+                setTimeout(
+
+                    function(){
+
+                        corazon.remove();
+
+                    },
+
+                    8000
+
+                );
+
+            },
+
+            i * 45
+
+        );
+
+    }
+
+}
+
+
+/* ================================
+   ESTRELLAS
+================================ */
+
+const fondo =
+    document.getElementById("fondo");
+
+
+for(
+    let i=0;
+    i<90;
+    i++
+){
+
+    const punto =
+        document.createElement("div");
+
+
+    punto.className =
+        "punto";
+
+
+    punto.style.left =
+        Math.random()*100
+        +
+        "%";
+
+
+    punto.style.top =
+        Math.random()*100
+        +
+        "%";
+
+
+    punto.style.animationDelay =
+        Math.random()*2
+        +
+        "s";
+
+
+    fondo.appendChild(
+        punto
+    );
+
+}
+
+</script>
+
+</body>
+</html>
+```
